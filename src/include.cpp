@@ -10,3 +10,16 @@ int correct_date(Date &d) {
     if (d.second < 0 || d.second > 60) return -1;
     return 0;
 }
+
+std::string to_lower(std::string s) {
+    for (char &c : s) {
+        if (c >= 'A' && c <= 'Z') {
+            c+=32;
+        }
+    }
+    return s;
+}
+
+void run_unix(const std::string s) {
+    system(s.c_str());
+}

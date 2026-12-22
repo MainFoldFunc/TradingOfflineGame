@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-
+#include <iostream>
 #define ll long long
 
 struct Date {
@@ -14,3 +14,5 @@ struct Date {
 };
 
 int correct_date(Date &d); // Returns -1 if date is incorrect
+std::string to_lower(std::string s);
+void run_unix(std::string s);

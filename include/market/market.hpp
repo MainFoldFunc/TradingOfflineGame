@@ -5,12 +5,24 @@
 #include "../user/user.hpp"
 #include "bot.hpp"
 
+enum class TurnCodes {
+    ExitProgram,
+    Silent,
+};
+
 class Market {
 public:
-    Market();
+    Market(std::vector<Company> starting_companies = {});
     ~Market();
+    
+    TurnCodes Turn(); // Runs a game turn and reutrns zero if everything went well and other for errors
+
+    bool game_stop = false;
 private:
-    std::vector<Company> companies;
-    User user;
-    std::vector<Bot> bots;
+
+    UserAction ProcessUserQuery(std::string s);
+
+    std::vector<Company> companies_;
+    User user_;
+    std::vector<Bot> bots_;
 };
