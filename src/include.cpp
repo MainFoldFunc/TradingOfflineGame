@@ -23,3 +23,12 @@ std::string to_lower(std::string s) {
 void run_unix(const std::string s) {
     system(s.c_str());
 }
+
+void present_help() {
+    std::cout << "Currently available commands: \n";
+    std::cout << "exit // Leaves the progam\n";
+    std::cout << "clear // Clears the buffer\n";
+    std::cout << "help // shows help\n";
+    std::cout << "fetch (\"Market\") // Presents general info about the market\n";
+    return;
+}
