@@ -7,6 +7,7 @@ constexpr std::string_view to_string_user_actions(UserAction ua) {
         case UserAction::ClearBuffer: return "ClearBuffer";
         case UserAction::FetchMarket: return "FetchMarket";
         case UserAction::Help: return "Help";
+        case UserAction::EndTurn: return "EndTurn";
     }
     return "Unknown";
 }

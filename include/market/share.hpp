@@ -1,10 +1,8 @@
 #pragma once
 
-#include "company.hpp"
 #include "include.hpp"
 
 struct Share {
-    Company c;
-    ll price;
+    double price;
     Date buy_date;
 };

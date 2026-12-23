@@ -1,13 +1,23 @@
 #include "main.hpp"
+
+
+Market M = Market({Company{
+        .name = "General Motors",
+        .shares_amount = 1,
+        .open_shares = {},
+        .shares = {Share{
+            .price = 50.00,
+            .buy_date = current_date(),
+        }},
+}});
+
+Date current_date() {
+    return Date{.turn = M.current_turn};
+}
+
 int main() {
-    Market m = Market({Company{
-            .name = "General Motors",
-            .market_value = 100, 
-            .shares = {}, 
-            .open_shares = {}
-    }});
-    while (m.game_stop != true) {
-        if (m.Turn() == TurnCodes::ExitProgram) m.game_stop = true;
+    while (M.game_stop != true) {
+        M.Turn();
     }
     return 0;
 }

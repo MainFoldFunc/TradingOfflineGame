@@ -4,6 +4,7 @@
 
 enum class UserAction{
     ExitProgram,
+    EndTurn,
     Silent,
     Help,
     ClearBuffer,

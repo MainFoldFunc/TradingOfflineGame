@@ -1,19 +1,10 @@
 #include "market/market.hpp"
 
-constexpr std::string_view to_string_turn_codes(TurnCodes tc) {
-    switch (tc) {
-        case TurnCodes::ExitProgram: return "ExitProgram";
-        case TurnCodes::Silent: return "Silent";
-    }
-    return "Unknown";
-}
-
-std::ostream &operator<<(std::ostream &os, TurnCodes tc) {
-    return os << "TurnCode::" << to_string_turn_codes(tc);
-}
-
 Market::Market(std::vector<Company> starting_companies) {
-    for (const auto &c : starting_companies) companies_.push_back(c);
+    for (auto &c : starting_companies) {
+        c.market_value = get_company_value(c);
+        companies_.push_back(c);
+    }
 }
 
 Market::~Market() {
@@ -38,36 +29,65 @@ UserAction Market::ProcessUserQuery(std::string s) {
         command = s.substr(0, space_pos);
         command_specifiers = s.substr(space_pos+1);
     }
-    std::cout << command << "\n";
-    std::cout << command_specifiers << "\n";
-    if (command == "exit") return UserAction::ExitProgram;
-    if (command == "clear") return UserAction::ClearBuffer;
-    if (command == "help") return UserAction::Help;
+    if (command == "exit()") return UserAction::ExitProgram;
+    if (command == "clear()") return UserAction::ClearBuffer;
+    if (command == "help()") return UserAction::Help;
+    if (command == "end_turn()") return UserAction::EndTurn;
     if (command == "fetch") {
         if (command_specifiers == "(\"market\")") return UserAction::FetchMarket;
+        else {
+            Market::FetchCompanyInfo(command_specifiers);
+        }
     }
     return UserAction::Silent;
 }
 
 
-void Market::FetchMarketInfo() {
-    std::cout << "======== GENERAL MARKET INFO ========\n";
-    std::cout << "List of companies available to fetch: \n";
-    for (const auto &company: companies_) {
-        std::cout << "Name: " << company.name << "\n";
+void Market::FetchCompanyInfo(std::string s) {
+    size_t quote_start = s.find('\"'); 
+    size_t quote_end   = s.find('\"', quote_start+1); 
+    if (quote_start == std::string::npos || quote_end == std::string::npos) {
+        std::println("(terminal): Invalid syntax, no \"");
+        return;
+    }
+    std::string name = s.substr(quote_start+1, quote_end-2);
+    for (auto &company : companies_) {
+        if (to_lower(company.name) == name) {
+            std::println("====== COMPANY ======");
+            std::println("Name: {}", company.name);
+            std::println("Current Price: {:.2f}", company.market_value);
+            std::println("Amount of shares: {:.2f}", company.shares_amount);
+            std::println("Global value: {:.2f}", get_company_value(company));
+        }
     }
 }
 
-TurnCodes Market::Turn() {
-    std::cout << "(terminal):  ";
-    std::string user_query;
-    std::getline(std::cin, user_query);
-    UserAction ua = Market::ProcessUserQuery(user_query);
-    std::cout << ua << "\n";
-    if (ua == UserAction::ExitProgram) return TurnCodes::ExitProgram;
-    if (ua == UserAction::ClearBuffer) run_unix("clear");
-    if (ua == UserAction::Help) present_help();
-    if (ua == UserAction::FetchMarket) Market::FetchMarketInfo();
-    return TurnCodes::Silent;
+void Market::FetchMarketInfo() {
+    std::println("======== GENERAL MARKET INFO ========");
+    std::println("List of companies available to fetch: ");
+    for (const auto &company: companies_) {
+        std::println("Name: {}", company.name);
+    }
+}
+
+void Market::Turn() {
+    bool turn_over = false;
+    while (turn_over != true) {
+        std::print("(terminal):  ");
+        std::string user_query;
+        std::getline(std::cin, user_query);
+        UserAction ua = Market::ProcessUserQuery(user_query);
+        if (ua == UserAction::ExitProgram) {
+            game_stop = true;
+            current_turn++;
+            return;
+        }
+        if (ua == UserAction::ClearBuffer) run_unix("clear");
+        if (ua == UserAction::Help) present_help();
+        if (ua == UserAction::FetchMarket) Market::FetchMarketInfo();
+        if (ua == UserAction::EndTurn) turn_over = true;
+    }
+    current_turn++;
+    return;
 }
 
