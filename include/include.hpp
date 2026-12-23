@@ -4,7 +4,7 @@
 #include <iostream>
 #include <ctime>
 #include <print>
-
+#include <functional>
 #define ll long long
 
 struct Date {
