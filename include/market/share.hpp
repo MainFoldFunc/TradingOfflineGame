@@ -8,6 +8,7 @@ struct Company;
 
 using BoughtBy = std::variant<
     std::monostate,
+    Company*,
     User*,
     Bot*
 >;
@@ -18,4 +19,5 @@ struct Share {
     BoughtBy bought_by;
     double price;
     Date buy_date;
+    bool to_sell;
 };

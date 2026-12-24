@@ -118,7 +118,7 @@ void Market::RegisterCommands() {
 
 size_t first_non_bought_index(const std::vector<Share>& vs) {
     for (size_t i = 0; i < vs.size(); ++i) {
-        if (!vs.at(i).bought) {
+        if (!vs.at(i).bought && vs.at(i).to_sell == true) {
             return i;
         }
     }
@@ -181,6 +181,7 @@ Market::BuyShares(const std::string& company, int max_willing_price, int amount)
         s->bought = true;
         s->bought_by = &user_;
         s->buy_date = Date{.turn = current_turn};
+        s->to_sell = false;
     }
 
     return {};
@@ -248,6 +249,7 @@ void Market::FetchCompanyInfo(const std::string& s) {
             std::println("Current Price: {:.2f}", company.market_value);
             std::println("Amount of shares: {}", company.shares_amount);
             std::println("Global value: {:.2f}", get_company_value(company));
+            std::println("Budget: {:.2f}", company.budget);
             std::println("====== SHARES ======");
             size_t i = 0;
             for (const auto &share : company.shares) {
@@ -255,11 +257,13 @@ void Market::FetchCompanyInfo(const std::string& s) {
                 std::println("  Value: {}", share.price);
                 std::print("  Owner: ");
                 std::visit(overloaded{
-                        [](std::monostate) { std::print("No one\n"); },
-                        [](User *)        { std::print("User\n");   },
-                        [](Bot *)         { std::print("Bot\n");    }
+                        [](std::monostate) { std::print("No one\n");      },
+                        [](Company *c)     { std::print("{}\n", c->name); },
+                        [](User *)         { std::print("User\n");        },
+                        [](Bot *)          { std::print("Bot\n");         }
                 }, share.bought_by);
                 std::println("  Buy turn: {}", share.buy_date.turn);
+                std::println("  To sell: {}", share.to_sell);
                 i++;
             }
         }

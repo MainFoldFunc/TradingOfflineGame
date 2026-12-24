@@ -9,6 +9,7 @@ Market M = Market({Company{
             .bought_by = std::monostate(),
             .price = 50.00,
             .buy_date = current_date(),
+            .to_sell = true,
         }},
 }});
 
