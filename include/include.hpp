@@ -5,6 +5,9 @@
 #include <ctime>
 #include <print>
 #include <functional>
+#include <expected>
+#include <variant>
+
 #define ll long long
 
 struct Date {

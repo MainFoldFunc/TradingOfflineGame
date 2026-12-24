@@ -4,8 +4,8 @@
 Market M = Market({Company{
         .name = "General Motors",
         .shares_amount = 1,
-        .open_shares = {},
         .shares = {Share{
+            .bought = false,
             .price = 50.00,
             .buy_date = current_date(),
         }},

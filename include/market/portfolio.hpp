@@ -4,6 +4,6 @@
 #include "share.hpp"
 
 struct Portfolio {
-    std::vector<Share> shares_;
-    ll money;
+    std::vector<Share*> shares;
+    int money;
 };

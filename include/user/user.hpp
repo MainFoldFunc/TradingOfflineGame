@@ -13,7 +13,7 @@ enum class UserAction{
 
 
 struct User {
-    Portfolio portfolio_;
+    Portfolio portfolio;
 };
 
 constexpr std::string_view to_string_user_actions(UserAction ua);

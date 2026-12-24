@@ -7,3 +7,9 @@ double get_company_value(Company &c) {
     }
     return value;
 }
+void sort_shares(Company &c) {
+    std::sort(c.shares.begin(), c.shares.end(),
+              [](const Share &a, const Share &b){
+                return a.price < b.price;
+    });
+}
