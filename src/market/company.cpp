@@ -1,6 +1,6 @@
 #include "market/company.hpp"
 
-double get_company_value(Company &c) {
+double get_company_value(const Company &c) {
     double value = 0;
     for (const auto &share : c.shares) {
         value += share.price;
@@ -12,4 +12,9 @@ void sort_shares(Company &c) {
               [](const Share &a, const Share &b){
                 return a.price < b.price;
     });
+}
+void assign_shares(Company &c) {
+    for (auto &share : c.shares) {
+        share.company = &c;
+    }
 }

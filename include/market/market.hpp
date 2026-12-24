@@ -17,7 +17,7 @@ struct NotEnoughtShares{
     int possible_shares;
 };
 struct NotEnoughMoney {
-    int gap;
+    double gap;
 };
 
 using MarketError = std::variant<
@@ -46,15 +46,17 @@ public:
     bool game_stop = false;
 private:
     void ProcessUserQuery(const std::string &input);
+
     void FetchMarketInfo();
-    void FetchCompanyInfo(std::string s);
+    void FetchPortfolioInfo();
+    void FetchCompanyInfo(const std::string &s);
 
     void RegisterCommands();
     std::vector<std::string> Tokenize(const std::string &input);
    
-    bool CompanyExsists(std::string s);
-    std::expected<Company*, MarketError> GetCompany(std::string s);
-    std::expected<std::vector<Share*>, MarketError> BuyShares(const std::string &company, int max_willing_price, int amount);
+    bool CompanyExsists(const std::string &s);
+    std::expected<Company*, MarketError> GetCompany(const std::string &s);
+    std::expected<void, MarketError> BuyShares(const std::string &company, int max_willing_price, int amount); // Only users uses this method, not bots //
 
     bool turn_over_ = false;
     std::unordered_map<std::string, Command> commands_;

@@ -6,6 +6,7 @@ Market M = Market({Company{
         .shares_amount = 1,
         .shares = {Share{
             .bought = false,
+            .bought_by = std::monostate(),
             .price = 50.00,
             .buy_date = current_date(),
         }},

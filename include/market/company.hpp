@@ -10,5 +10,6 @@ struct Company {
     std::vector<Share> shares;
 };
 
-double get_company_value(Company &c);
+double get_company_value(const Company &c);
 void sort_shares(Company &c);
+void assign_shares(Company &c);
