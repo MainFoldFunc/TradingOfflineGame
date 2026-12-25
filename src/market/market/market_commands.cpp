@@ -36,10 +36,10 @@ void Market::RegisterCommands() {
                 error_list_.push_back(IncorrectUsage{});
                 return ;
             }
-            int price = 0;
+            double price = 0;
             int amount = 0;
             try {
-                price = std::stoi(args.at(1));
+                price = std::stod(args.at(1));
                 amount = std::stoi(args.at(2));
             } catch (const std::exception&) {
                 error_list_.push_back(IncorrectUsage{});
@@ -54,11 +54,12 @@ void Market::RegisterCommands() {
                 error_list_.push_back(IncorrectSharesAmount{});
                 return;
             }
-            auto res = SellShares(args.at(0), price, amount, kUserId);
-            if (!res) {
-                error_list_.push_back(res.error());
-                return;
-            }
+            PlaceOrder(SellSharesS{
+                    .id = kUserId,
+                    .s = args.at(0),
+                    .amount = amount,
+                    .price = price
+            });
         }
     },
     commands_["buy_share"] = {
@@ -70,10 +71,10 @@ void Market::RegisterCommands() {
                 return; // Prevent crash on args.at(1) / args.at(2)
             }
 
-            int max_price = 0;
+            double max_price = 0;
             int amount = 0;
             try {
-                max_price = std::stoi(args.at(1));
+                max_price = std::stod(args.at(1));
                 amount = std::stoi(args.at(2));
             } catch (const std::exception&) {
                 error_list_.push_back(IncorrectUsage{});
@@ -89,11 +90,12 @@ void Market::RegisterCommands() {
                 return;
             }
 
-            auto res = BuyShares(args.at(0), max_price, amount, kUserId);
-            if (!res) {
-                error_list_.push_back(res.error());
-                return;
-            }
+            PlaceOrder(BuySharesS{ 
+                .id = kUserId,
+                .s = args.at(0),
+                .amount = amount,
+                .max_willing_price = (double)max_price
+            });
         }
     };
     commands_["fetch"] = {

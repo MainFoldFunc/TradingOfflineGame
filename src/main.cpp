@@ -15,6 +15,7 @@ int main() {
     });
     while (M.game_stop != true) {
         M.Turn();
+        M.ProcessOrders();
     }
     return 0;
 }
