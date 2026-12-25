@@ -10,7 +10,8 @@ void Market::FetchCompanyInfo(const std::string& s) {
             std::println("====== COMPANY ======");
             std::println("Name: {}", company.name);
             std::println("Id: {}", company.id);
-            std::println("Current Share price: {:.2f}", company.get_min_share_price());
+            std::println("Current Share buy price: {:.2f}", company.get_sell_buy_value().second);
+            std::println("Current Share sell price: {:.2f}", company.get_sell_buy_value().first);
             std::println("Amount of shares: {}", company.get_to_buy_shares_amount());
             std::println("Global value: {:.2f}",company.get_company_value());
             std::println("Budget: {:.2f}", company.portfolio.money);

@@ -16,6 +16,31 @@ Company::Company(TraderId id, double budget, std::string name, double shares_amo
     market_value = get_company_value();
 }
 
+std::pair<double, double> Company::get_sell_buy_value() const {
+
+    double sell_v = std::numeric_limits<double>::max();
+    double buy_v  = std::numeric_limits<double>::min();
+
+    for (const auto &share : this->shares) {
+        if (share.to_sell && share.bought_by != this->id) {
+            sell_v = std::min(sell_v, share.price);
+        }
+        if (share.to_sell && share.bought_by == this->id) {
+            buy_v = std::max(buy_v, share.price);
+        }
+    }
+    if (sell_v == std::numeric_limits<double>::max() && buy_v != std::numeric_limits<double>::min()) {
+        return {-1, buy_v}; 
+    }
+    if (sell_v != std::numeric_limits<double>::max() && buy_v == std::numeric_limits<double>::min()) {
+        return {sell_v, -1}; 
+    }
+    if (sell_v == std::numeric_limits<double>::max() && buy_v == std::numeric_limits<double>::min()) {
+        return {-1, -1}; 
+    }
+    return {sell_v, buy_v};
+}
+
 double Company::get_company_value() const {
     double value = portfolio.money;
     for (const auto& share : shares) {
