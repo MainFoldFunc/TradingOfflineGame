@@ -86,7 +86,7 @@ Market::BuyShares(const std::string& company, int max_willing_price, int amount,
 
         s->bought = true;
         s->bought_by = id;
-        s->buy_date = Date{.turn = current_turn};
+        s->buy_date = Date{.turn = this->current_day};
         s->to_sell = false;
     }
 
