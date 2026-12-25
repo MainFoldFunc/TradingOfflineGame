@@ -9,6 +9,12 @@ void Market::PrintErrors() {
 
     for (const auto& error : error_list_) {
         std::visit(overloaded{
+            [](const InvalidAmountToSell&) {
+                std::println("Error: You don't have this many shares to sell");
+            },
+            [](const NotEnoughSharesToSell&e) {
+                std::println("Error: Not enough Shares in portfolio to sell you can sell: {}", e.possible_to_sell);
+            },
             [](const UnknownCommand&) {
                 std::println("Error: Command is unknown to the terminal.");
             },

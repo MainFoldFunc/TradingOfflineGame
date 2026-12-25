@@ -9,6 +9,7 @@
 template<class... Ts>
 struct overloaded : Ts... { using Ts::operator()...; };
 
+struct InvalidAmountToSell{};
 struct UnknownCommand{};
 struct NoSuchPortfolio{
     TraderId id;
@@ -19,6 +20,9 @@ struct IncorrectSharesAmount{};
 struct IncorrectPrice{};
 struct IncorrectUsage{};
 struct NoSuchShares{};
+struct NotEnoughSharesToSell {
+    int possible_to_sell;
+};
 struct NotEnoughtShares{
     int possible_shares;
 };
@@ -27,6 +31,8 @@ struct NotEnoughMoney {
 };
 
 using MarketError = std::variant<
+    NotEnoughSharesToSell,
+    InvalidAmountToSell,
     InvalidAmountToBuy,
     NoSuchCompany,
     NoSuchPortfolio,
@@ -71,6 +77,7 @@ private:
     TraderId CreateId();
 
     std::expected<void, MarketError> BuyShares(const std::string &company, int max_willing_price, int amount, TraderId id);
+    std::expected<void, MarketError> SellShares(const std::string &company, int sell_price, int amount, TraderId id);
 
 
     bool turn_over_ = false;

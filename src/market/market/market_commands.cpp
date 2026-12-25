@@ -28,6 +28,39 @@ void Market::RegisterCommands() {
             }
         }
     };
+    commands_["sell_share"] = {
+        "Places a sell share order from your portfolio",
+        [this](const auto &args) {
+            if (args.size() < 3) {
+                std::println("Usage: sell_share <\"Company name\"> <selling_price> <amount>");
+                error_list_.push_back(IncorrectUsage{});
+                return ;
+            }
+            int price = 0;
+            int amount = 0;
+            try {
+                price = std::stoi(args.at(1));
+                amount = std::stoi(args.at(2));
+            } catch (const std::exception&) {
+                error_list_.push_back(IncorrectUsage{});
+                return;
+            }
+
+            if (price < 0) {
+                error_list_.push_back(IncorrectPrice{});
+                return;
+            }
+            if (amount <= 0) {
+                error_list_.push_back(IncorrectSharesAmount{});
+                return;
+            }
+            auto res = SellShares(args.at(0), price, amount, kUserId);
+            if (!res) {
+                error_list_.push_back(res.error());
+                return;
+            }
+        }
+    },
     commands_["buy_share"] = {
         "Buys a share with specific values given by the user",
         [this](const auto& args) {
@@ -61,7 +94,6 @@ void Market::RegisterCommands() {
                 error_list_.push_back(res.error());
                 return;
             }
-            // BuyShares already updates user_.portfolio.positions
         }
     };
     commands_["fetch"] = {
