@@ -7,12 +7,16 @@
 #include <functional>
 #include <expected>
 #include <variant>
+#include <algorithm>
 
 #define ll long long
 
 struct Date {
     int turn;
 };
+
+using TraderId = int;
+inline constexpr TraderId kUserId = 0;
 
 
 std::string to_lower(std::string s);

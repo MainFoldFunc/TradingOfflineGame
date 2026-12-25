@@ -6,7 +6,13 @@
 #include "../user/user_commands.hpp"
 #include "bot.hpp"
 
+template<class... Ts>
+struct overloaded : Ts... { using Ts::operator()...; };
+
 struct UnknownCommand{};
+struct NoSuchPortfolio{
+    TraderId id;
+};
 struct NoSuchCompany{};
 struct InvalidAmountToBuy{};
 struct IncorrectSharesAmount{};
@@ -23,6 +29,7 @@ struct NotEnoughMoney {
 using MarketError = std::variant<
     InvalidAmountToBuy,
     NoSuchCompany,
+    NoSuchPortfolio,
     IncorrectSharesAmount,
     IncorrectPrice,
     IncorrectUsage,
@@ -35,36 +42,44 @@ using MarketError = std::variant<
 
 class Market {
 public:
-    Market(std::vector<Company> starting_companies = {});
+
+    Market();
+    void AddCompany(const std::string &s, double money, std::vector<Share> shares);
+    void SetupUser();
+
     ~Market();
     
     void Turn(); // Runs a game turn and reutrns zero if everything went well and other for errors
 
-    void PrintErrors();
-
     int current_turn = 0; 
     bool game_stop = false;
+
 private:
+    void RegisterCommands();
+    std::vector<std::string> Tokenize(const std::string &input);
     void ProcessUserQuery(const std::string &input);
+
+    void PrintErrors();
 
     void FetchMarketInfo();
     void FetchPortfolioInfo();
     void FetchCompanyInfo(const std::string &s);
 
-    void RegisterCommands();
-    std::vector<std::string> Tokenize(const std::string &input);
-   
     bool CompanyExsists(const std::string &s);
     std::expected<Company*, MarketError> GetCompany(const std::string &s);
-    std::expected<void, MarketError> BuyShares(const std::string &company, int max_willing_price, int amount); // Only users uses this method, not bots //
+    std::expected<Portfolio*, MarketError> GetPortfolio(TraderId id);
+    TraderId CreateId();
+
+    std::expected<void, MarketError> BuyShares(const std::string &company, int max_willing_price, int amount, TraderId id);
+
 
     bool turn_over_ = false;
     std::unordered_map<std::string, Command> commands_;
     std::vector<Company> companies_;
     User user_;
     std::vector<Bot> bots_;
-
     std::vector<MarketError> error_list_;
+    TraderId id_possible_gen = 0;
 };
 
-
+size_t first_non_bought_index(const std::vector<Share>& vs);
