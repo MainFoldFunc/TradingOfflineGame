@@ -9,6 +9,9 @@ void Market::PrintErrors() {
 
     for (const auto& error : error_list_) {
         std::visit(overloaded{
+            [](const UnkownError&) {
+                std::println("Error: Unknown");
+            },
             [](const InvalidAmountToSell&) {
                 std::println("Error: You don't have this many shares to sell");
             },

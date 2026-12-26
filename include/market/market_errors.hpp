@@ -1,5 +1,5 @@
 #include "include.hpp"
-
+struct UnkownError{};
 struct InvalidAmountToSell{};
 struct UnknownCommand{};
 struct NoSuchPortfolio{
@@ -22,6 +22,7 @@ struct NotEnoughMoney {
 };
 
 using MarketError = std::variant<
+    UnkownError,
     NotEnoughSharesToSell,
     InvalidAmountToSell,
     InvalidAmountToBuy,

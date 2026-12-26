@@ -1,23 +1,10 @@
 #include "market/market.hpp"
 
 void Market::RegisterCommands() {
-    commands_["exit"] = {
-        "Exits the program",
-        [this](const auto&) {
-            game_stop = true;
-            turn_over_ = true;
-        }
-    };
     commands_["clear"] = {
         "Clears the screen",
         [](const auto&) {
             run_unix("clear");
-        }
-    };
-    commands_["end_turn"] = {
-        "Ends user's turn",
-        [this](const auto&) {
-            turn_over_ = true;
         }
     };
     commands_["help"] = {
